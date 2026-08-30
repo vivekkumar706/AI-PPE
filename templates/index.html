@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentry &mdash; PPE Compliance Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">&#9673;</span>
+    <span class="brand-name">SENTRY</span>
+    <span class="brand-sub">PPE Compliance Console</span>
+  </div>
+  <div class="status-badge" id="statusBadge">
+    <span class="dot"></span>
+    <span id="statusText">Initializing</span>
+  </div>
+</header>
+
+<main class="grid">
+
+  <section class="panel feed-panel">
+    <div class="panel-label">CAM-01 &middot; LIVE FEED</div>
+    <div class="feed-frame">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="captureCanvas" hidden></canvas>
+      <img id="annotated" alt="annotated feed" hidden>
+      <div class="scanline" id="scanline"></div>
+      <div class="feed-overlay-corner tl"></div>
+      <div class="feed-overlay-corner tr"></div>
+      <div class="feed-overlay-corner bl"></div>
+      <div class="feed-overlay-corner br"></div>
+    </div>
+    <div class="feed-footnote">
+      Detection runs client-captured frames through a server-side YOLOv8 person
+      detector, then flags helmet / vest / mask presence per person.
+    </div>
+  </section>
+
+  <aside class="panel ledger-panel">
+    <div class="panel-label">COMPLIANCE LEDGER</div>
+
+    <div class="tally-row">
+      <div class="tally">
+        <div class="tally-num" id="tallyTotal">0</div>
+        <div class="tally-label">Detected</div>
+      </div>
+      <div class="tally ok">
+        <div class="tally-num" id="tallyCompliant">0</div>
+        <div class="tally-label">Compliant</div>
+      </div>
+      <div class="tally warn">
+        <div class="tally-num" id="tallyViolation">0</div>
+        <div class="tally-label">Violations</div>
+      </div>
+    </div>
+
+    <div class="panel-label secondary">CURRENT FRAME</div>
+    <div id="peopleList" class="people-list">
+      <div class="empty-state">No one in frame yet.</div>
+    </div>
+
+    <div class="panel-label secondary">EVENT LOG</div>
+    <div id="eventLog" class="event-log"></div>
+  </aside>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
